@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Archivos Digitales | Mis documentos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+    <!-- ===================== MENÚ PRINCIPAL ===================== -->
+    <header class="menu-principal">
+        <button id="btnMenuMovil" class="boton-icono solo-movil" title="Carpetas">☰</button>
+        <div class="marca">
+            <span class="marca-icono">📁</span>
+            <div>
+                <h1>Archivos Digitales</h1>
+                <p>Mitzi Soriano Vásquez</p>
+            </div>
+        </div>
+        <nav class="menu-opciones">
+            <a href="#" id="menuInicio" class="activo">Mis documentos</a>
+            <a href="#" id="menuSubir">Subir documento</a>
+            <span id="correoUsuario" class="correo"></span>
+            <button id="btnCerrarSesion" class="boton boton-claro">Cerrar sesión</button>
+        </nav>
+    </header>
+
+    <div class="contenedor">
+
+        <!-- ===================== BARRA LATERAL ===================== -->
+        <aside id="barraLateral" class="barra-lateral">
+            <h2>Carpetas</h2>
+            <ul id="listaCarpetas">
+                <li class="carpeta activa" data-carpeta="Todas">🗂️ Todas <span class="contador" data-cuenta="Todas">0</span></li>
+                <li class="carpeta" data-carpeta="Documentos Privados">🔒 Documentos Privados <span class="contador" data-cuenta="Documentos Privados">0</span></li>
+                <li class="carpeta" data-carpeta="Cursos de Actualización">📚 Cursos de Actualización <span class="contador" data-cuenta="Cursos de Actualización">0</span></li>
+                <li class="carpeta" data-carpeta="Documentos Académicos">🎓 Documentos Académicos <span class="contador" data-cuenta="Documentos Académicos">0</span></li>
+                <li class="carpeta" data-carpeta="Documentos Familiares">🏠 Documentos Familiares <span class="contador" data-cuenta="Documentos Familiares">0</span></li>
+            </ul>
+        </aside>
+
+        <!-- ===================== CONTENIDO ===================== -->
+        <main class="contenido">
+            <div class="barra-superior">
+                <h2 id="tituloCarpeta">Todas</h2>
+                <input type="search" id="txtBuscar" class="buscador" placeholder="🔍 Buscar archivo por nombre o tipo...">
+                <button id="btnNuevo" class="boton boton-principal">+ Subir documento</button>
+            </div>
+
+            <p id="mensajePanel" class="mensaje"></p>
+            <div id="cargando" class="cargando">Cargando documentos...</div>
+
+            <!-- Aquí se dibujan las tarjetas de los documentos -->
+            <section id="listaDocumentos" class="lista-documentos"></section>
+        </main>
+    </div>
+
+    <!-- ===================== VENTANA: SUBIR / EDITAR ===================== -->
+    <div id="ventanaDocumento" class="ventana oculto">
+        <div class="ventana-caja">
+            <h2 id="tituloVentana">Subir documento</h2>
+
+            <form id="formDocumento" class="formulario">
+                <input type="hidden" id="txtId">
+
+                <label for="txtNombre">Nombre del documento</label>
+                <input type="text" id="txtNombre" placeholder="Ej. INE vigente" required>
+
+                <label for="selTipo">Tipo de documento</label>
+                <select id="selTipo" required>
+                    <option value="">Selecciona...</option>
+                    <option>INE</option>
+                    <option>CURP</option>
+                    <option>Acta de nacimiento</option>
+                    <option>Curso</option>
+                    <option>CV</option>
+                    <option>Título</option>
+                    <option>Cédula profesional</option>
+                    <option>Recibo de luz</option>
+                    <option>Recibo de teléfono</option>
+                    <option>Foto</option>
+                </select>
+
+                <label for="selCarpeta">Carpeta</label>
+                <select id="selCarpeta" required>
+                    <option value="">Selecciona...</option>
+                    <option>Documentos Privados</option>
+                    <option>Cursos de Actualización</option>
+                    <option>Documentos Académicos</option>
+                    <option>Documentos Familiares</option>
+                </select>
+
+                <label for="txtDescripcion">Descripción (opcional)</label>
+                <textarea id="txtDescripcion" rows="2"></textarea>
+
+                <label for="fileArchivo" id="etiquetaArchivo">Archivo (PDF o imagen)</label>
+                <input type="file" id="fileArchivo" accept=".pdf,image/*">
+
+                <p id="mensajeVentana" class="mensaje"></p>
+
+                <div class="ventana-botones">
+                    <button type="button" id="btnCancelar" class="boton boton-claro">Cancelar</button>
+                    <button type="submit" id="btnGuardar" class="boton boton-principal">Guardar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================== VENTANA: VISUALIZAR ===================== -->
+    <div id="ventanaVer" class="ventana oculto">
+        <div class="ventana-caja ventana-grande">
+            <div class="ventana-encabezado">
+                <h2 id="tituloVer"></h2>
+                <button id="btnCerrarVer" class="boton-icono">✕</button>
+            </div>
+            <div id="contenidoVer" class="contenido-ver"></div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase-config.js"></script>
+    <script src="js/panel.js"></script>
+</body>
+</html>

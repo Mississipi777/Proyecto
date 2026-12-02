@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Archivos Digitales | Iniciar sesión</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body class="pagina-login">
+
+    <main class="login-caja">
+        <div class="login-logo">📁</div>
+        <h1 class="login-titulo">Archivos Digitales</h1>
+        <p class="login-alumna">Mitzi Soriano Vásquez</p>
+
+        <form id="formLogin" class="formulario">
+            <label for="txtCorreo">Correo electrónico</label>
+            <input type="email" id="txtCorreo" placeholder="correo@ejemplo.com" required>
+
+            <label for="txtPassword">Contraseña</label>
+            <input type="password" id="txtPassword" placeholder="••••••••" required>
+
+            <button type="submit" id="btnEntrar" class="boton boton-principal">Iniciar sesión</button>
+            <p id="mensajeLogin" class="mensaje"></p>
+        </form>
+    </main>
+
+    <!-- Librería de Supabase -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase-config.js"></script>
+    <script src="js/login.js"></script>
+</body>
+</html>
